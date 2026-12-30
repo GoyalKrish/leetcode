@@ -1,0 +1,17 @@
+class Solution {
+public:
+    string kthDistinct(vector<string>& arr, int k) {
+        unordered_map<string,int> st;
+
+        for(const auto& s : arr){
+            st[s]++;
+        }
+
+        for(const auto& s : arr){
+            if(st[s] == 1) --k;
+            if(k == 0) return s;
+        }
+        return "";
+
+    }
+};
